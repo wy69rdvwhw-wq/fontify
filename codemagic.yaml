@@ -9,10 +9,14 @@ workflows:
       xcode: latest
 
     scripts:
+      - name: Extract Fontify project
+        script: |
+          unzip -o Fontify-iOS-project.zip
+
       - name: Build unsigned iOS app
         script: |
           xcodebuild \
-            -project Fontify-iOS/Fontify.xcodeproj \
+            -project Fontify-iOS/Fontify/Fontify.xcodeproj \
             -scheme Fontify \
             -configuration Release \
             -sdk iphoneos \
