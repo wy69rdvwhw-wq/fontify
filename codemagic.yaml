@@ -16,7 +16,7 @@ workflows:
       - name: Build unsigned iOS app
         script: |
           xcodebuild \
-            -project Fontify-iOS/Fontify/Fontify.xcodeproj \
+            -project Fontify-iOS/Fontify.xcodeproj \
             -scheme Fontify \
             -configuration Release \
             -sdk iphoneos \
