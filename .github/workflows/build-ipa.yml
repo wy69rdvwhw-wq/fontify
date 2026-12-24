@@ -1,0 +1,35 @@
+
+name: Build Fontify IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          unzip Fontify-iOS-project.zip
+          cd Fontify-iOS
+
+      - name: Build IPA
+        run: |
+          cd Fontify-iOS
+          xcodebuild \
+            -project Fontify.xcodeproj \
+            -scheme Fontify \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Fontify.app Payload/
+          zip -r Fontify.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fontify-IPA
+          path: Fontify-iOS/Fontify.ipa
